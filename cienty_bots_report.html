@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design de Bots Conversacionais — Cienty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #f5f4fb;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 52px 56px;
+    box-shadow: 0 4px 32px rgba(80,70,180,0.08);
+  }
+
+  /* HEADER */
+  .report-header {
+    border-bottom: 1px solid #edeaf8;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #CECBF6;
+    color: #3C3489;
+    border-radius: 5px;
+    padding: 4px 11px;
+    margin-bottom: 12px;
+  }
+  .report-title {
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+    line-height: 1.3;
+    margin-bottom: 7px;
+  }
+  .report-sub { font-size: 13px; color: #888; }
+  .meta-row { display: flex; gap: 24px; margin-top: 14px; flex-wrap: wrap; }
+  .meta-item { font-size: 12px; color: #999; display: flex; align-items: center; gap: 5px; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 14px;
+    margin-top: 36px;
+  }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .kpi-card {
+    background: #f7f6ff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid #edeaf8;
+  }
+  .kpi-label { font-size: 11px; color: #999; margin-bottom: 6px; }
+  .kpi-value { font-size: 22px; font-weight: 600; color: #111; }
+  .kpi-value.sm { font-size: 14px; padding-top: 5px; }
+
+  /* PRINCIPLES */
+  .principle-list { display: flex; flex-direction: column; gap: 9px; }
+  .principle-card {
+    border: 1px solid #f0eef8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow .15s;
+  }
+  .principle-card:hover { box-shadow: 0 2px 12px rgba(80,70,180,0.07); }
+  .principle-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .p-purple { background: #EEEDFE; color: #534AB7; }
+  .p-teal   { background: #E1F5EE; color: #0F6E56; }
+  .p-amber  { background: #FAEEDA; color: #854F0B; }
+  .p-blue   { background: #E6F1FB; color: #185FA5; }
+  .p-coral  { background: #FAECE7; color: #993C1D; }
+  .p-green  { background: #EAF3DE; color: #3B6D11; }
+  .principle-title { font-size: 13.5px; font-weight: 600; color: #111; margin-bottom: 3px; }
+  .principle-desc  { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+  /* CASES */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .case-card {
+    border: 1px solid #f0eef8;
+    border-radius: 12px;
+    padding: 16px;
+    transition: box-shadow .15s;
+  }
+  .case-card:hover { box-shadow: 0 2px 12px rgba(80,70,180,0.07); }
+  .case-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .case-logo {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .case-name { font-size: 13px; font-weight: 600; color: #111; }
+  .case-bot  { font-size: 11px; color: #aaa; }
+  .case-status {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    border-radius: 5px; padding: 3px 9px; margin-bottom: 8px;
+  }
+  .s-ok     { background: #EAF3DE; color: #3B6D11; }
+  .s-fail   { background: #FCEBEB; color: #A32D2D; }
+  .s-mixed  { background: #FAEEDA; color: #854F0B; }
+  .case-body { font-size: 12px; color: #666; line-height: 1.55; margin-bottom: 9px; }
+  .case-quote {
+    font-size: 11.5px; color: #888;
+    border-left: 2px solid #d8d4f0;
+    padding-left: 10px; font-style: italic; line-height: 1.55;
+  }
+
+  /* CIENTY */
+  .cienty-section {
+    background: #f0effe;
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1px solid #d0cbf0;
+  }
+  .cienty-title {
+    font-size: 14px; font-weight: 600; color: #3C3489; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cienty-tips { display: flex; flex-direction: column; gap: 8px; }
+  .cienty-tip {
+    background: #fff;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    color: #3a3060;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid #ddd9f5;
+    line-height: 1.6;
+  }
+  .tip-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+  .cienty-tip.highlight {
+    background: #e8e4fc;
+    border: 1px solid #b8b2e8;
+  }
+
+  /* FOOTER */
+  .divider { border: none; border-top: 1px solid #f0eef8; margin: 32px 0 20px; }
+  .footer {
+    font-size: 11px; color: #ccc;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 28px 20px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="report-header">
+    <div class="tag">Relatório Interno · Cienty</div>
+    <h1 class="report-title">Design de Bots Conversacionais:<br>Boas Práticas &amp; Cases Reais</h1>
+    <p class="report-sub">Baseado em pesquisa do Nielsen Norman Group — Abril 2026</p>
+    <div class="meta-row">
+      <span class="meta-item">📅 Junho 2026</span>
+      <span class="meta-item">📄 6 cases analisados</span>
+      <span class="meta-item">👥 Contexto: bots corporativos</span>
+    </div>
+  </div>
+
+  <p class="section-label">Visão geral</p>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Empresas analisadas</div><div class="kpi-value">6</div></div>
+    <div class="kpi-card"><div class="kpi-label">Boas práticas identificadas</div><div class="kpi-value">6</div></div>
+    <div class="kpi-card"><div class="kpi-label">Padrão de uso</div><div class="kpi-value sm">Busca rápida</div></div>
+    <div class="kpi-card"><div class="kpi-label">Principal frustração</div><div class="kpi-value sm">Respostas longas</div></div>
+  </div>
+
+  <p class="section-label">Boas práticas essenciais</p>
+  <div class="principle-list">
+    <div class="principle-card">
+      <div class="principle-icon p-purple">⚡</div>
+      <div><div class="principle-title">Responda direto — sem preâmbulo</div><div class="principle-desc">Usuários odeiam "ótima pergunta!" e qualquer frase de aquecimento. A primeira linha da resposta deve ser a informação pedida.</div></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon p-teal">☰</div>
+      <div><div class="principle-title">Formate para escaneabilidade</div><div class="principle-desc">Parágrafos únicos longos causam sobrecarga. Use bullet points, negrito em termos-chave e parágrafos de 2–3 linhas no máximo.</div></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon p-amber">▽</div>
+      <div><div class="principle-title">Pirâmide truncada: essencial primeiro, detalhes por demanda</div><div class="principle-desc">Entregue só o necessário. Ofereça prompts de acompanhamento ("ver mais", "calcular custo") para quem quiser aprofundar — não despeje tudo de uma vez.</div></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon p-blue">⚠</div>
+      <div><div class="principle-title">Limitações: declare logo, de forma clara</div><div class="principle-desc">Se o bot não consegue fazer algo, diga na primeira linha. Rodeios com explicações longas confundem e desperdiçam o tempo do usuário.</div></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon p-coral">#</div>
+      <div><div class="principle-title">Seja específico: números, faixas e estimativas</div><div class="principle-desc">Respostas vagas ("veja no checkout") frustram. Sempre que possível, traga valores, faixas ou estimativas — mesmo que aproximadas.</div></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon p-green">?</div>
+      <div><div class="principle-title">Pergunte antes de responder quando houver ambiguidade</div><div class="principle-desc">Uma pergunta de esclarecimento (com opções!) evita respostas incorretas ou excessivamente genéricas. Melhor do que adivinhar e errar.</div></div>
+    </div>
+  </div>
+
+  <p class="section-label">Cases reais</p>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#E6F1FB;color:#185FA5;">HD</div>
+        <div><div class="case-name">Home Depot</div><div class="case-bot">Magic Apron</div></div>
+      </div>
+      <span class="case-status s-ok">✓ Boa prática</span>
+      <p class="case-body">Perguntado se uma pia era branca ou off-white, o bot nomeou o produto e respondeu diretamente — sem elogios, sem rodeios.</p>
+      <div class="case-quote">"O chat só me dá respostas sem 'ótima pergunta!' — esse tipo de coisa me enlouquece. Eu os vejo como ferramentas."</div>
+    </div>
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#EAF3DE;color:#3B6D11;">MS</div>
+        <div><div class="case-name">Governo Mississippi</div><div class="case-bot">Ask MISSI</div></div>
+      </div>
+      <span class="case-status s-fail">✗ Problema identificado</span>
+      <p class="case-body">Resposta preencheu toda a janela com parágrafos longos sem formatação. Streaming intensificou a sensação de sobrecarga informacional.</p>
+      <div class="case-quote">"É palavroso demais. Prefiro bullet points, links, imagens. Isso é exaustivo."</div>
+    </div>
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#FAEEDA;color:#854F0B;">SC</div>
+        <div><div class="case-name">Scouting America</div><div class="case-bot">Scoutly</div></div>
+      </div>
+      <span class="case-status s-ok">✓ Boa prática</span>
+      <p class="case-body">Forneceu faixas de valores (Youth: $85, Adult: $65) e calculou um total estimado ($300–$450) para o usuário, sem ser solicitado.</p>
+      <div class="case-quote">"Gosto que ele fez a matemática por mim e está sendo realista. Me dá uma faixa — é uma resposta bem útil."</div>
+    </div>
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#FAECE7;color:#993C1D;">WS</div>
+        <div><div class="case-name">Williams Sonoma</div><div class="case-bot">Assistente de cozinha</div></div>
+      </div>
+      <span class="case-status s-ok">✓ Boa prática</span>
+      <p class="case-body">Resposta longa sobre sourdough, mas bem formatada com título, bullet points e subtítulos em negrito para cada dica.</p>
+      <div class="case-quote">"Eu adoro isso! Adoro que estão em bullet points e não é só um parágrafo enorme."</div>
+    </div>
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#FCEBEB;color:#A32D2D;">OL</div>
+        <div><div class="case-name">Jogos Olímpicos</div><div class="case-bot">Chatbot oficial</div></div>
+      </div>
+      <span class="case-status s-fail">✗ Problema identificado</span>
+      <p class="case-body">Usuária queria saber quem fez um backflip. Recebeu parágrafos de contexto histórico e ainda identificou o patinador errado (quad flip ≠ backflip).</p>
+      <div class="case-quote">"Me deu informação demais. Eu só queria saber o nome do cara, e aí eu mesma perguntaria mais."</div>
+    </div>
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo" style="background:#E1F5EE;color:#0F6E56;">TU</div>
+        <div><div class="case-name">Turo</div><div class="case-bot">Ask Turo</div></div>
+      </div>
+      <span class="case-status s-mixed">⚠ Problema identificado</span>
+      <p class="case-body">Respostas vagas ("veja no checkout") e falta de clareza sobre as limitações do bot geraram confusão e tempo desperdiçado.</p>
+      <div class="case-quote">"Deu vibes de caso a caso — prefiro falar com uma pessoa."</div>
+    </div>
+  </div>
+
+  <p class="section-label">Aplicações diretas para a Cienty</p>
+  <div class="cienty-section">
+    <div class="cienty-title">🏢 Recomendações práticas</div>
+    <div class="cienty-tips">
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Reserve as saudações ("olá, posso te ajudar?") para a abertura da conversa — elas são úteis para criar um ponto de entrada amigável. O que deve ser evitado são cortesias repetidas a cada resposta, como elogios ("ótima pergunta!") ou frases de transição desnecessárias que atrasam a informação.</span>
+      </div>
+      <div class="cienty-tip highlight">
+        <span class="tip-icon">ℹ️</span>
+        <span>Apresente as limitações do bot logo na abertura da conversa, de forma natural e positiva. Informar o usuário sobre o que o bot consegue e o que ainda não faz evita frustração e constrói expectativas realistas desde o início — é melhor do que o usuário descobrir no meio de uma tarefa importante.</span>
+      </div>
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Defina templates de resposta estruturada: limite de linhas por parágrafo, uso obrigatório de bullet points em listas com 3+ itens.</span>
+      </div>
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Para bots de suporte ou vendas, mapeie quais perguntas têm respostas específicas vs. genéricas — priorize preencher os gaps com dados reais (preços, prazos, faixas).</span>
+      </div>
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Implemente o padrão de pirâmide truncada: resposta principal + 2–3 prompts de acompanhamento gerados automaticamente pelo bot.</span>
+      </div>
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Quando o bot não conseguir executar uma ação (ex: consultar estoque, fazer reserva), programe uma mensagem de fallback direta na primeira linha — sem explicações longas.</span>
+      </div>
+      <div class="cienty-tip">
+        <span class="tip-icon">→</span>
+        <span>Use perguntas de esclarecimento com botões de opção (não campos abertos) quando a intenção do usuário for ambígua — reduz erros e retrabalho.</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="footer">
+    <span>Fonte: Nielsen Norman Group — "Less Talk, More Answers", Abril 2026</span>
+    <span>Compilado para uso interno · Cienty · Junho 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
